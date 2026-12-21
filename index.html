@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KESTINE EMPIRE | Bags & Perfumes</title>
+  <style>
+    :root{--dark:#241b1c;--wine:#702c3c;--gold:#c99b54;--cream:#fbf7f3;--muted:#746b68}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--dark)}
+    header{background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #00000010}
+    .top{max-width:1120px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{font-family:Georgia,serif;font-size:25px;letter-spacing:2px;font-weight:bold;color:var(--wine)}
+    .brand small{display:block;font:10px Arial,sans-serif;letter-spacing:4px;color:var(--muted);margin-top:4px}
+    button,.btn{border:0;cursor:pointer;border-radius:7px;padding:12px 17px;font-weight:bold}
+    .cart-btn{background:var(--wine);color:#fff}
+    .hero{background:linear-gradient(115deg,#3b2028,#7c3d49);color:#fff;padding:58px 22px}
+    .hero-inner{max-width:1120px;margin:auto}
+    .hero h1{font:bold clamp(34px,5vw,54px) Georgia,serif;margin:0 0 12px}
+    .hero p{max-width:540px;line-height:1.7;color:#f3e7e5;margin:0 0 22px}
+    .hero a{display:inline-block;background:var(--gold);color:#241b1c;text-decoration:none;padding:13px 20px;border-radius:6px;font-weight:bold}
+    main{max-width:1120px;margin:40px auto;padding:0 22px}
+    .section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px}
+    .section-title h2{font:bold 30px Georgia,serif;margin:0}
+    .section-title p{margin:0;color:var(--muted);font-size:14px}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:23px}
+    .card{background:#fff;border-radius:11px;overflow:hidden;box-shadow:0 5px 22px #33201a0d}
+    .card img{width:100%;height:280px;object-fit:cover;display:block;background:#eee}
+    .card-body{padding:17px}
+    .card h3{font:bold 20px Georgia,serif;margin:0 0 8px}
+    .desc{color:var(--muted);font-size:13px;line-height:1.5;min-height:38px}
+    .price{font-size:18px;font-weight:bold;color:var(--wine);margin:13px 0}
+    .add{background:var(--wine);color:#fff;width:100%}
+    .add:hover,.cart-btn:hover{background:#4d1f2b}
+    .info{margin:42px 0;background:#fff;padding:24px;border-radius:10px;line-height:1.7}
+    .info h3{font:bold 22px Georgia,serif;margin-top:0}
+    footer{text-align:center;background:#241b1c;color:#eee;padding:24px 15px;font-size:13px}
+    .overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10}
+    .overlay.show{display:block}
+    .drawer{position:absolute;right:0;top:0;height:100%;width:min(480px,100%);background:#fff;padding:22px;overflow:auto}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px}
+    .drawer-head h2{font:bold 25px Georgia,serif;margin:0}
+    .close{background:#f3eeee;font-size:20px;padding:7px 12px}
+    .cart-line{display:flex;gap:12px;padding:15px 0;border-bottom:1px solid #eee}
+    .cart-line img{width:76px;height:76px;object-fit:cover;border-radius:7px}
+    .line-info{flex:1}
+    .line-info strong{display:block;margin:3px 0 7px}
+    .qty{display:flex;align-items:center;gap:9px;margin-top:8px;flex-wrap:wrap}
+    .qty button{padding:4px 10px;background:#f1e9e7}
+    .remove{background:none;color:#9b3445;padding:4px;font-size:12px}
+    .total{display:flex;justify-content:space-between;font-weight:bold;font-size:18px;padding:17px 0}
+    .checkout{border-top:2px solid #eee;margin-top:8px;padding-top:16px}
+    .checkout h3{font:bold 21px Georgia,serif}
+    label{display:block;font-size:13px;font-weight:bold;margin:12px 0 5px}
+    input,textarea{width:100%;padding:12px;border:1px solid #d9d1ce;border-radius:6px;font:14px Arial}
+    textarea{min-height:75px;resize:vertical}
+    .paybox{background:#fbf4e9;border:1px solid #ead7b8;border-radius:8px;padding:13px;margin:15px 0;font-size:14px;line-height:1.6}
+    .paybox strong{font-size:18px;color:var(--wine)}
+    .copy{background:#ead9bc;margin-left:7px;padding:6px 9px}
+    .whatsapp{background:#168b50;color:#fff;width:100%;padding:14px}
+    .small-note{font-size:12px;color:var(--muted);line-height:1.5}
+    .empty{text-align:center;color:var(--muted);padding:30px 0}
+    @media(max-width:600px){.hero{padding:42px 20px}.card img{height:250px}.section-title{display:block}.section-title p{margin-top:7px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand">KESTINE EMPIRE<small>BAGS • PERFUMES • MORE</small></div>
+    <button class="cart-btn" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Style that speaks.</h1>
+    <p>Find a lovely bag or your next favourite perfume at KESTINE EMPIRE. Choose your items, place your order and we will arrange delivery with you.</p>
+    <a href="#shop">SHOP NOW</a>
+  </div>
+</section>
+
+<main id="shop">
+  <div class="section-title">
+    <h2>Our Collection</h2>
+    <p>More bags and perfumes will be added soon.</p>
+  </div>
+  <div class="products" id="product-list"></div>
+
+  <section class="info">
+    <h3>How to order</h3>
+    1. Add the items you want to your cart.<br>
+    2. Enter your name, phone number and delivery location.<br>
+    3. Pay using the payment number shown at checkout.<br>
+    4. Send your order details to us on WhatsApp. We will contact you to confirm your order and delivery.
+  </section>
+</main>
+
+<footer>© 2026 KESTINE EMPIRE. Thank you for shopping with us.</footer>
+
+<div class="overlay" id="overlay" onclick="outsideClose(event)">
+  <aside class="drawer">
+    <div class="drawer-head">
+      <h2>Your Cart</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div id="cart-summary"></div>
+    <div class="checkout" id="checkout" style="display:none">
+      <h3>Delivery information</h3>
+      <form id="order-form" onsubmit="sendOrder(event)">
+        <label for="customer-name">Full name *</label>
+        <input id="customer-name" required autocomplete="name" placeholder="Enter your full name">
+        <label for="customer-phone">Your phone number *</label>
+        <input id="customer-phone" type="tel" required autocomplete="tel" placeholder="e.g. 0241234567">
+        <label for="customer-location">Delivery location / address *</label>
+        <input id="customer-location" required autocomplete="street-address" placeholder="Town, area and landmark">
+        <label for="customer-note">Extra information (optional)</label>
+        <textarea id="customer-note" placeholder="Colour choice or any delivery instructions"></textarea>
+        <div class="paybox">
+          <b>Payment number</b><br>
+          <strong id="payment-number">0545779967</strong>
+          <button type="button" class="copy" onclick="copyNumber()">Copy</button>
+          <br>Make your payment to this number, then send your order details to us on WhatsApp. Please keep your payment confirmation.
+        </div>
+        <button class="whatsapp" type="submit">I HAVE PAID — SEND ORDER ON WHATSAPP</button>
+        <p class="small-note">This website does not collect or verify payments automatically. Your order is sent to WhatsApp for confirmation. Never enter your MoMo PIN or password here.</p>
+      </form>
+    </div>
+  </aside>
+</div>
+
+<script>
+  const paymentNumber = "0545779967";
+  const whatsappNumber = "233545779967";
+
+  const products = [
+    {id:"set", name:"Signature 3-Piece Bag Set", description:"A stylish matching set with a handbag and matching accessories.", price:140, image:"images/bag-set.jpeg"},
+    {id:"handbag", name:"Two-Tone Ladies Handbag", description:"A beautiful beige and burgundy handbag with a shoulder strap.", price:140, image:"images/two-tone-handbag.jpeg"},
+    {id:"perfume1", name:"Ladies Perfume", description:"A lovely fragrance for everyday use and special occasions.", price:140, image:"images/p2.jpeg"},
+    {id:"perfume2", name:"Blue Gift-Set Perfume", description:"A boxed fragrance gift set.", price:140, image:"images/p10.jpeg"},
+    {id:"perfume3", name:"Perfume Collection", description:"A selection of boxed fragrances.", price:140, image:"images/p8.jpeg"},
+    {id:"bag2", name:"Ladies Handbag Collection", description:"A stylish handbag with a neat, elegant design.", price:140, image:"images/p9.jpeg"},
+    {id:"perfume4", name:"Paco Rabanne Perfume", description:"A boxed fragrance. Contact us for product details.", price:140, image:"images/p1.jpeg"},
+    {id:"bag3", name:"Two-Tone Tote Handbag", description:"A smart two-tone handbag for everyday outings.", price:140, image:"images/p5.jpeg"},
+    {id:"perfume5", name:"Fendi Gift Set", description:"A boxed fragrance and accessories gift set.", price:140, image:"images/p6.jpeg"},
+    {id:"perfume6", name:"Fragrance Gift Set", description:"A boxed fragrance set.", price:140, image:"images/p11.jpeg"},
+    {id:"bag4", name:"Two-Tone Tote Handbag", description:"A smart two-tone handbag for everyday outings.", price:140, image:"images/p13.jpeg"},
+    {id:"perfume7", name:"Fragrance Gift Set", description:"A boxed fragrance set.", price:140, image:"images/p12.jpeg"},
+    {id:"bag5", name:"Two-Tone Tote Handbag", description:"A smart two-tone handbag for everyday outings.", price:160, image:"images/B1.jpeg"},
+    {id:"bag6", name:"Ladies Handbag", description:"A stylish handbag with a neat, elegant design.", price:140, image:"images/B2.jpeg"},
+    {id:"bag7", name:"Ladies Handbag", description:"A stylish handbag with a neat, elegant design.", price:140, image:"images/B3.jpeg"},
+    {id:"bag8", name:"Ladies Handbag", description:"A stylish handbag with a neat, elegant design.", price:180, image:"images/B4.jpeg"},
+    {id:"bag9", name:"Ladies Handbag", description:"A stylish handbag with a neat, elegant design.", price:180, image:"images/B5.jpeg"},
+    {id:"bag10", name:"Ladies Handbag", description:"A stylish handbag with a neat, elegant design.", price:180, image:"images/B6.jpeg"},
+    {id:"bag11", name:"Ladies Handbag", description:"A stylish handbag with a neat, elegant design.", price:140, image:"images/B7.jpeg"}
+  ]
+
+  let cart = {};
+
+  function renderProducts(){
+    const productList = document.getElementById("product-list");
+    productList.innerHTML = products.map(product => `
+      <article class="card">
+        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <div class="card-body">
+          <h3>${product.name}</h3>
+          <div class="desc">${product.description}</div>
+          <div class="price">GH₵ ${product.price.toFixed(2)}</div>
+          <button class="add" onclick="addToCart('${product.id}')">ADD TO CART</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function getProduct(id){
+    return products.find(product => product.id === id);
+  }
+
+  function addToCart(id){
+    if(!getProduct(id)) return;
+    cart[id] = (cart[id] || 0) + 1;
+    updateCart();
+    openCart();
+  }
+
+  function updateCart(){
+    const count = Object.values(cart).reduce((total, quantity) => total + quantity, 0);
+    document.getElementById("cart-count").textContent = count;
+    const items = document.getElementById("cart-items");
+    const summary = document.getElementById("cart-summary");
+    const checkout = document.getElementById("checkout");
+    const ids = Object.keys(cart);
+
+    if(!ids.length){
+      items.innerHTML = '<div class="empty">Your cart is empty. Add an item to get started.</div>';
+      summary.innerHTML = "";
+      checkout.style.display = "none";
+      return;
+    }
+
+    items.innerHTML = ids.map(id => {
+      const product = getProduct(id);
+      return `<div class="cart-line">
+        <img src="${product.image}" alt="${product.name}">
+        <div class="line-info">
+          <strong>${product.name}</strong>
+          <span>GH₵ ${product.price.toFixed(2)}</span>
+          <div class="qty">
+            <button type="button" onclick="changeQty('${id}',-1)">−</button>
+            <span>${cart[id]}</span>
+            <button type="button" onclick="changeQty('${id}',1)">+</button>
+            <button type="button" class="remove" onclick="removeItem('${id}')">Remove</button>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+
+    const total = ids.reduce((sum,id) => sum + getProduct(id).price * cart[id], 0);
+    summary.innerHTML = `<div class="total"><span>Total</span><span>GH₵ ${total.toFixed(2)}</span></div>`;
+    checkout.style.display = "block";
+  }
+
+  function changeQty(id, amount){
+    if(!cart[id]) return;
+    cart[id] += amount;
+    if(cart[id] <= 0) delete cart[id];
+    updateCart();
+  }
+
+  function removeItem(id){
+    delete cart[id];
+    updateCart();
+  }
+
+  function openCart(){document.getElementById("overlay").classList.add("show");}
+  function closeCart(){document.getElementById("overlay").classList.remove("show");}
+  function outsideClose(event){if(event.target.id === "overlay") closeCart();}
+
+  async function copyNumber(){
+    try{
+      await navigator.clipboard.writeText(paymentNumber);
+      alert("Payment number copied.");
+    }catch(error){
+      alert("Payment number: " + paymentNumber);
+    }
+  }
+
+  function sendOrder(event){
+    event.preventDefault();
+    const ids = Object.keys(cart);
+    if(!ids.length){alert("Your cart is empty.");return;}
+
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
+    const location = document.getElementById("customer-location").value.trim();
+    const note = document.getElementById("customer-note").value.trim();
+    const lines = ids.map(id => {
+      const product = getProduct(id);
+      return `- ${product.name} x ${cart[id]} — GH₵ ${(product.price * cart[id]).toFixed(2)}`;
+    }).join("\n");
+    const total = ids.reduce((sum,id) => sum + getProduct(id).price * cart[id], 0);
+    const message = `Hello KESTINE EMPIRE, I have placed an order.\n\nITEMS:\n${lines}\n\nTOTAL: GH₵ ${total.toFixed(2)}\n\nCUSTOMER DETAILS:\nName: ${name}\nPhone: ${phone}\nDelivery location: ${location}\nExtra information: ${note || "None"}\n\nPayment number: ${paymentNumber}\nPlease confirm my order and delivery details.`;
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+  }
+
+  renderProducts();
+  updateCart();
+</script>
+</body>
+</html>
